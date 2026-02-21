@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@100;200;300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Figtree:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 4 52% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 90% 72%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 4 52% 35%;
+    --radius: 0.625rem;
+    
+    --ease-royal: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-silk: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-zari: cubic-bezier(0.68, -0.15, 0.265, 1.15);
+    --ease-mandala: cubic-bezier(0.87, 0, 0.13, 1);
+    --ease-weave: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white text-foreground font-body antialiased;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-medium;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-maroon text-white font-medium rounded-lg transition-all duration-300 hover:bg-maroon/90 hover:shadow-lg hover:-translate-y-0.5;
+  }
+  
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gold text-black font-medium rounded-lg transition-all duration-300 hover:bg-white hover:shadow-lg hover:-translate-y-0.5;
+  }
+  
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-green-600 text-white text-sm font-medium rounded-lg transition-all duration-300 hover:bg-green-700 hover:shadow-md;
+  }
+  
+  .section-title {
+    @apply text-4xl md:text-5xl font-display font-medium text-maroon leading-tight;
+  }
+  
+  .section-subtitle {
+    @apply text-sm uppercase tracking-widest text-maroon/70 font-medium mb-3;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-maroon to-maroon/70 bg-clip-text text-transparent;
+  }
+  
+  .gold-shimmer {
+    background: linear-gradient(90deg, #f8d675 0%, #fff 50%, #f8d675 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-card-hover;
+  }
+  
+  .image-zoom {
+    @apply overflow-hidden;
+  }
+  
+  .image-zoom img {
+    @apply transition-transform duration-700 ease-out;
+  }
+  
+  .image-zoom:hover img {
+    @apply scale-110;
+  }
+  
+  .nav-link {
+    @apply relative text-black font-medium transition-colors duration-300 hover:text-maroon;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 w-0 h-0.5 bg-maroon transition-all duration-300 -translate-x-1/2;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  .mandala-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2389312a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  
+  .glass-nav {
+    @apply backdrop-blur-xl bg-white/90 shadow-sm;
+  }
+}
+
+@layer utilities {
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fcedef;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #89312a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b2620;
+}
+
+/* Selection styling */
+::selection {
+  background: #89312a;
+  color: white;
+}
